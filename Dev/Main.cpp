@@ -1,6 +1,12 @@
 #include <Windows.h>
 
+import Event;
+
 int main()
 {
-	Sleep(INFINITE);
+	Event event{ true, false, L"Global\\SleeperShutdown" };
+
+	event.wait(INFINITE);
+
+	return 0;
 }
